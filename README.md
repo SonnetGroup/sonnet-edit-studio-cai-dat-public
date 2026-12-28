@@ -6,7 +6,7 @@ App cắt, ghép và làm đẹp video bán hàng, chạy ngay trên máy của 
 
 Mở app Claude trên máy tính, vào mục **Code**, dán câu này:
 
-> Cài SONNET Studio giúp tôi theo hướng dẫn ở https://github.com/SonnetGroup/sonnet-studio-public
+> Cài SONNET Studio giúp tôi theo hướng dẫn ở https://github.com/SonnetGroup/sonnet-edit-studio-cai-dat-public
 
 Claude hỏi trước khi tải thì bấm đồng ý. Cài xong, bạn bấm đúp biểu tượng **SONNET Studio** ngoài màn hình và tự dán KEY vào app. **Đừng gửi KEY cho Claude.**
 
@@ -31,7 +31,7 @@ Bản 1.0.3. Tải khoảng 257 MB, cần 2 GB trống. Không cần quyền qu�
 $d = "$env:USERPROFILE\SONNET Studio"
 $z = "$env:USERPROFILE\Downloads\SONNET-Studio-1.0.3-windows.zip"
 $ProgressPreference = "SilentlyContinue"
-Invoke-WebRequest -UseBasicParsing -OutFile $z "https://github.com/SonnetGroup/sonnet-studio-public/releases/download/v1.0.3/SONNET-Studio-1.0.3-windows.zip"
+Invoke-WebRequest -UseBasicParsing -OutFile $z "https://github.com/SonnetGroup/sonnet-edit-studio-cai-dat-public/releases/download/v1.0.3/SONNET-Studio-1.0.3-windows.zip"
 (Get-FileHash $z -Algorithm SHA256).Hash -eq "e9a0f96c0f10d755380b55e24394ff0405f71817b370459d2a9a6fa3ea8744a5"
 ```
 
