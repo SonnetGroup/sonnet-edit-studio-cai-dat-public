@@ -1,0 +1,43 @@
+# Cài thử trên máy sạch, chạy đúng các lệnh trong README. Chỉ chạy khi bấm tay.
+name: Kiểm bản cài
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: |
+          $md = [IO.File]::ReadAllText("$PWD\README.md"); $k = [regex]::Matches($md, '(?s)```powershell\r?\n(.*?)```') | ForEach-Object { $_.Groups[1].Value }
+          if ($k.Count -ne 2) { throw "README phai co 2 khoi powershell" }
+          New-Item -ItemType Directory -Force "$env:USERPROFILE\Downloads" | Out-Null
+          $kq = . ([scriptblock]::Create($k[0])); "ma bam: $kq"; if ("$kq" -notmatch 'True') { throw "sai ma bam" }
+          . ([scriptblock]::Create($k[1])); if ($LASTEXITCODE) { throw "cai hong" }
+          Start-Process -FilePath (Join-Path ([Environment]::GetFolderPath('Desktop')) 'SONNET Studio.lnk')
+          $p = $null; foreach ($i in 1..60) { try { $p = Invoke-RestMethod http://127.0.0.1:8780/api/ping -TimeoutSec 2; break } catch { Start-Sleep 1 } }
+          Start-Sleep 8; Get-Content "$env:APPDATA\SonnetStudio\shell.log" -Tail 8 -Encoding UTF8 -ErrorAction SilentlyContinue
+          if ($p.app -ne 'sonnet-studio') { throw "app khong mo" }; "DAT: app $($p.app_version) da mo"
+  mac:
+    strategy: {fail-fast: false, matrix: {os: [macos-14, macos-15]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sw_vers; spctl --status || true; mkdir -p "$HOME/Downloads"
+          python3 - <<'P'
+          import re
+          k = re.findall(r"```bash\n(.*?)```", open("README.md", encoding="utf-8").read(), re.S); assert len(k) == 2
+          for i, x in enumerate(k): open("/tmp/k%d.sh" % i, "w").write(x)
+          P
+          zsh /tmp/k0.sh | tee /tmp/r0; grep -q "MAY DAT" /tmp/r0; tail -1 /tmp/r0 | grep -q "OK$"
+          zsh /tmp/k1.sh | tee /tmp/r1; grep -q "^XONG" /tmp/r1
+          echo "cai lan hai phai dung:"; zsh /tmp/k1.sh | tee /tmp/r2; grep -q "^DUNG: may da co" /tmp/r2
+          a="/Applications/SONNET Studio.app"; r="$a/Contents/Resources"
+          xattr -p com.apple.quarantine "$a" 2>&1 || true; spctl -a -t exec -vv "$a" 2>&1 || true
+          open "$a"; ok=1; for i in $(seq 60); do curl -fs -m 2 http://127.0.0.1:8780/api/ping && { ok=0; break; }; sleep 1; done; echo; sleep 8
+          tail -8 "$HOME/Library/Application Support/SonnetStudio/shell.log" || true
+          "$r/tools/ffmpeg/bin/ffmpeg" -hide_banner -version | head -1; "$r/tools/node/bin/node" --version; "$r/python/bin/python3" -I -c "import ctranslate2, onnxruntime, av; print('thu vien OK')"
+          exit $ok
