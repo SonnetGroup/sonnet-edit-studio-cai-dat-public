@@ -21,7 +21,7 @@ Claude trên web và điện thoại không cài được app vào máy.
 
 ## Các bước cài (cho Claude, hoặc người muốn tự làm)
 
-Bản 1.0.5. Xem máy dùng hệ điều hành nào rồi làm **đúng một** phần: [Windows](#windows) hoặc [Mac](#mac). Tải khoảng 250 MB, cần 2 GB trống.
+Windows: bản 1.0.6. Mac: bản thử nghiệm 1.0.5. Xem máy dùng hệ điều hành nào rồi làm **đúng một** phần: [Windows](#windows) hoặc [Mac](#mac). Tải khoảng 250 MB, cần 2 GB trống.
 
 **Giới hạn khi cài:**
 - Cho người dùng biết sẽ tải gì, cài vào đâu, và chờ họ đồng ý trước khi tải.
@@ -38,10 +38,10 @@ Không cần quyền quản trị.
 
 ```powershell
 $d = "$env:USERPROFILE\SONNET Studio"
-$z = "$env:USERPROFILE\Downloads\SONNET-Studio-1.0.5-windows.zip"
+$z = "$env:USERPROFILE\Downloads\SONNET-Studio-1.0.6-windows.zip"
 $ProgressPreference = "SilentlyContinue"
-Invoke-WebRequest -UseBasicParsing -OutFile $z "https://github.com/SonnetGroup/sonnet-edit-studio-cai-dat-public/releases/download/v1.0.5/SONNET-Studio-1.0.5-windows.zip"
-(Get-FileHash $z -Algorithm SHA256).Hash -eq "f9f3723ebf6c4b4802b76a12d2a977769594688bd15c71ed7f9616b892a047e6"
+Invoke-WebRequest -UseBasicParsing -OutFile $z "https://github.com/SonnetGroup/sonnet-edit-studio-cai-dat-public/releases/download/v1.0.6/SONNET-Studio-1.0.6-windows.zip"
+(Get-FileHash $z -Algorithm SHA256).Hash -eq "122a213559950f8132c5b87bcd40370ac8862410dda6e3c8a6ded4cb6ca794cf"
 ```
 
 Dòng cuối phải là `True`. Khác `True` thì dừng.
